@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit in … Holzschnitt / Linolschnitt – interaktive Übungen</title>
+<style>
+:root{--ink:#1d1a17;--paper:#f6f1e7;--red:#b3261e;--line:#d8cfbf;--muted:#6b6257;--ok:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+header{background:var(--ink);color:var(--paper);padding:1.4rem 1rem}
+header h1{margin:0;font-size:1.5rem;letter-spacing:.02em}
+header p{margin:.3rem 0 0;color:#cfc6b6;font-size:.95rem}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:.5rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem;z-index:5}
+nav a{color:var(--ink);text-decoration:none;font-size:.85rem;padding:.25rem .6rem;border:1px solid var(--line);border-radius:999px}
+nav a:hover{background:var(--ink);color:#fff}
+main{max-width:860px;margin:0 auto;padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem;margin:1.2rem 0;scroll-margin-top:4rem}
+h2{margin:.1rem 0 .6rem;font-size:1.2rem;border-left:6px solid var(--red);padding-left:.6rem}
+.q{margin:.9rem 0;padding:.7rem;border:1px dashed var(--line);border-radius:8px}
+.q p{margin:0 0 .4rem;font-weight:600}
+.q label{display:block;padding:.15rem 0;cursor:pointer}
+.fb{font-size:.9rem;margin-top:.3rem;min-height:1.2em}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--red)}
+button{background:var(--ink);color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer;font-size:.9rem}
+button.sec{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.score{font-weight:700;margin-left:.6rem}
+.grids{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start}
+.grid{display:grid;grid-template-columns:repeat(16,20px);gap:1px;background:#999;border:1px solid #999;width:max-content;user-select:none}
+.grid div{width:20px;height:20px}
+.plate div{background:#8a7a5c;cursor:crosshair}
+.plate div.cut{background:#e9e1cf}
+.print div{background:#fff}
+.print div.ink{background:#111}
+.cap{font-size:.85rem;color:var(--muted);margin:.3rem 0}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:.35rem;text-align:left;font-size:.92rem;vertical-align:top}
+select,input[type=text]{font-size:.95rem;padding:.3rem;border:1px solid var(--line);border-radius:5px}
+.mirror{display:inline-block;transform:scaleX(-1);font-size:2.2rem;font-weight:800;letter-spacing:.05em;padding:.3rem .8rem;background:#8a7a5c;color:#e9e1cf;border-radius:6px}
+.normal{display:inline-block;font-size:2.2rem;font-weight:800;letter-spacing:.05em;padding:.3rem .8rem;border:2px solid #111;border-radius:6px}
+footer{text-align:center;font-size:.8rem;color:var(--muted);padding:2rem 1rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fit in … Holzschnitt / Linolschnitt</h1>
+  <p>Kunstdrucke selbst herstellen – interaktive Übungen zum Lehrgang (8 Schulstunden)</p>
+</header>
+<nav>
+  <a href="#s1">Std. 1</a><a href="#s2">Std. 2</a><a href="#s3">Std. 3/4</a><a href="#s5">Std. 5</a>
+  <a href="#s6">Std. 6</a><a href="#s7">Std. 7</a><a href="#s8">Std. 8</a>
+  <a href="#werkzeug">Werkzeug</a><a href="#spiegel">Spiegel-Trainer</a><a href="#simulator">Druck-Simulator</a>
+</nav>
+<main>
+
+<section id="s1"><h2>Stunde 1 – Hochdruck, Geschichte, Sicherheit</h2><div class="quiz" data-q="s1"></div></section>
+<section id="s2"><h2>Stunde 2 – Entwurf: hell/dunkel, positiv/negativ, spiegelverkehrt</h2><div class="quiz" data-q="s2"></div>
+<p class="cap">Tipp: Probiere danach den <a href="#spiegel">Spiegel-Trainer</a> und den <a href="#simulator">Druck-Simulator</a>.</p></section>
+<section id="s3"><h2>Stunde 3/4 – Linolschnitt schneiden</h2><div class="quiz" data-q="s3"></div></section>
+<section id="s5"><h2>Stunde 5 – Linoldruck: einfärben, abreiben, signieren</h2><div class="quiz" data-q="s5"></div></section>
+<section id="s6"><h2>Stunde 6 – Holzschnitt: Holz, Faser, Werkzeug</h2><div class="quiz" data-q="s6"></div></section>
+<section id="s7"><h2>Stunde 7 – Holzschnitt drucken</h2><div class="quiz" data-q="s7"></div></section>
+<section id="s8"><h2>Stunde 8 – Vergleich, Mehrfarbdruck, Abschlussquiz</h2><div class="quiz" data-q="s8"></div></section>
+
+<section id="werkzeug"><h2>Werkzeug-Zuordnung</h2>
+<p class="cap">Ordne jedem Werkzeug seine Aufgabe zu.</p>
+<table id="wtab"></table>
+<p><button onclick="checkTools()">Prüfen</button><span id="wscore" class="score"></span></p>
+</section>
+
+<section id="spiegel"><h2>Spiegel-Trainer</h2>
+<p class="cap">Gib einen Schriftzug ein. Links siehst du, wie er auf die Platte gezeichnet werden muss, rechts, wie er gedruckt erscheint.</p>
+<p><input type="text" id="mtext" value="KUNST" maxlength="14" oninput="mirror()"></p>
+<div class="grids"><div><p class="cap">Auf der Platte (spiegelverkehrt)</p><span id="mplate" class="mirror">KUNST</span></div>
+<div><p class="cap">Auf dem Druck</p><span id="mprint" class="normal">KUNST</span></div></div>
+</section>
+
+<section id="simulator"><h2>Druck-Simulator</h2>
+<p class="cap">Klicke (oder ziehe mit gedrückter Maustaste) auf die Platte, um Flächen <b>wegzuschneiden</b>. Was weggeschnitten ist, bleibt auf dem Druck <b>weiß</b> – und der Druck ist <b>seitenverkehrt</b>.</p>
+<div class="grids">
+  <div><p class="cap">Druckplatte (du schneidest)</p><div id="plate" class="grid plate"></div></div>
+  <div><p class="cap">Druck auf Papier</p><div id="print" class="grid print"></div></div>
+</div>
+<p style="margin-top:.8rem"><button class="sec" onclick="resetPlate()">Neue Platte</button>
+<button class="sec" onclick="taskL()">Aufgabe: Ein „L“ soll richtig herum gedruckt werden</button></p>
+<p id="simfb" class="fb"></p>
+</section>
+
+</main>
+<footer>Ulrich Schmalz, StD · Lehrgang „Fit in … Holzschnitt / Linolschnitt: Kunstdrucke selbst herstellen“</footer>
+
+<script>
+const Q={
+s1:[
+ ["Zu welcher Drucktechnik gehören Holz- und Linolschnitt?",["Tiefdruck","Hochdruck","Flachdruck","Durchdruck"],1],
+ ["Welche Teile der Platte drucken beim Hochdruck?",["die ausgeschnittenen Vertiefungen","die stehengebliebenen, erhabenen Teile","nur die Ränder","die ganze Platte gleichmäßig"],1],
+ ["Welcher Künstler brachte um 1500 den Holzschnitt zu einem Höhepunkt?",["Albrecht Dürer","Claude Monet","Pablo Picasso","Andy Warhol"],0],
+ ["Wohin zeigt die Hand, die die Platte festhält?",["vor die Klinge","immer hinter die Schneidrichtung","unter die Platte","egal, Hauptsache fest"],1]
+],
+s2:[
+ ["Wie muss ein Schriftzug auf die Platte gezeichnet werden?",["genau wie er später lesbar sein soll","spiegelverkehrt","auf dem Kopf","mit doppelter Linie"],1],
+ ["Beim Weißlinienschnitt …",["schneidet man die Linien heraus – sie bleiben weiß","bleiben die Linien stehen – sie drucken schwarz","schneidet man nichts weg","druckt man ohne Farbe"],0],
+ ["Beim Schwarzlinienschnitt …",["schneidet man die Linien heraus","lässt man die Linien als Grate stehen – sie drucken schwarz","druckt man nur Flächen","benutzt man weiße Farbe"],1],
+ ["Was hilft beim Entwurf am meisten?",["viele feine Grautöne","klare Schwarz-Weiß-Flächen und Strukturen","Bleistiftschraffur ohne Kontur","Wasserfarbe"],1]
+],
+s3:[
+ ["Welches Messer eignet sich, um große Flächen auszuräumen?",["Konturmesser (V-Form)","breiter Hohlbeitel (U-Form)","Cutter","Schere"],1],
+ ["Welches Messer zieht feine, scharfe Linien?",["V-Messer (Geißfuß)","breites U-Messer","Falzbein","Walze"],0],
+ ["Wie tief schneidet man ins Linoleum?",["bis auf die Jute durch","etwa 1–2 mm, nicht durch die Platte","nur ankratzen","so tief wie möglich"],1],
+ ["Warum hilft es, die Linolplatte leicht anzuwärmen?",["sie wird weicher und lässt sich leichter schneiden","die Farbe trocknet schneller","sie wird härter","gar nicht"],0]
+],
+s5:[
+ ["Wie trägt man die Farbe auf die Platte auf?",["mit dem Pinsel","dünn und gleichmäßig mit der Walze, in mehreren Richtungen","mit dem Finger","mit dem Schwamm"],1],
+ ["Woran erkennt man die richtige Farbmenge auf der Glasplatte?",["sie tropft","sie klingt beim Walzen leise „zischend“ und sieht samtig aus","sie ist flüssig wie Wasser","sie hat Klumpen"],1],
+ ["Womit kann man ohne Presse drucken?",["Falzbein, Löffelrücken oder Baren","Lineal","Radiergummi","Bleistift"],0],
+ ["Wie wird ein Druck einer Auflage von 10 Stück korrekt beschriftet (Druck Nr. 3)?",["3/10 links unten, Titel Mitte, Signatur rechts – mit Bleistift","10/3 mit Kuli oben","nur Datum","gar nicht"],0]
+],
+s6:[
+ ["Welche Hölzer eignen sich für Anfänger?",["Eiche und Buche","weiche Hölzer wie Linde, Pappel-Sperrholz oder Kiefer","Tropenholz","Spanplatte"],1],
+ ["Worauf muss man beim Holzschnitt besonders achten?",["auf die Faserrichtung – möglichst mit der Faser schneiden","auf die Holzfarbe","auf das Gewicht","auf nichts"],0],
+ ["Was ist ein Unterschied zum Linolschnitt?",["Holz hat eine Maserung, die mitdrucken kann","Holz ist immer weicher","Holz muss nicht gespiegelt werden","Holz druckt nur farbig"],0]
+],
+s7:[
+ ["Was macht man vor dem ersten Druck auf Holz?",["Platte wässern","einen Probedruck auf billiges Papier","sofort auf Büttenpapier drucken","Platte lackieren"],1],
+ ["Warum druckt Holz am Anfang oft „fleckig“?",["das Holz saugt die Farbe auf – nach 2–3 Drucken wird es besser","das Papier ist falsch herum","die Walze ist zu sauber","das Holz ist zu alt"],0],
+ ["Womit reinigt man Walze und Platte bei wasserlöslicher Farbe?",["mit Wasser und Lappen","mit Terpentin","gar nicht","mit Sand"],0]
+],
+s8:[
+ ["Was bedeutet „verlorene Platte“?",["man verliert die Platte im Unterricht","eine Platte wird nach jedem Farbgang weiter geschnitten – sie ist am Ende nicht mehr druckbar","die Platte wird weggeworfen, bevor man druckt","man druckt nur einmal"],1],
+ ["In welcher Reihenfolge druckt man beim Mehrfarbdruck meist?",["von dunkel nach hell","von hell nach dunkel","zufällig","alle Farben gleichzeitig"],1],
+ ["Welche Gruppe nutzte den Holzschnitt um 1905 für harte, expressive Kontraste?",["die Impressionisten","die Künstlergruppe „Brücke“ (Expressionismus)","die Pop-Art","die Renaissance"],1],
+ ["Was gehört NICHT zum Hochdruck?",["Linolschnitt","Holzschnitt","Radierung","Stempeldruck"],2]
+]};
+
+function buildQuiz(el,key){
+  const qs=Q[key];
+  qs.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p>'+(i+1)+'. '+q[0]+'</p>'+q[1].map((a,j)=>'<label><input type="radio" name="'+key+i+'" value="'+j+'"> '+a+'</label>').join('')+'<div class="fb"></div>';
+    el.appendChild(d);
+  });
+  const b=document.createElement('button');b.textContent='Auswerten';
+  const s=document.createElement('span');s.className='score';
+  b.onclick=()=>{let pts=0;
+    el.querySelectorAll('.q').forEach((d,i)=>{const sel=d.querySelector('input:checked');const fb=d.querySelector('.fb');
+      if(!sel){fb.textContent='Noch nicht beantwortet.';fb.className='fb no';return}
+      if(+sel.value===qs[i][2]){pts++;fb.textContent='Richtig!';fb.className='fb ok'}
+      else{fb.textContent='Leider falsch. Richtig: '+qs[i][1][qs[i][2]];fb.className='fb no'}});
+    s.textContent=pts+' / '+qs.length+' Punkte';};
+  el.appendChild(b);el.appendChild(s);
+}
+document.querySelectorAll('.quiz').forEach(el=>buildQuiz(el,el.dataset.q));
+
+const TOOLS=[["V-Messer (Geißfuß)","feine Linien und Konturen"],["U-Messer / Hohlbeitel","Flächen ausräumen"],["Gummiwalze","Farbe dünn auftragen"],["Glasplatte / Farbplatte","Farbe ausrollen"],["Falzbein / Baren","Papier abreiben (Druck ohne Presse)"],["Schneidbrett mit Anschlag","Platte sicher festhalten"]];
+const opts=[...TOOLS.map(t=>t[1])].sort();
+document.getElementById('wtab').innerHTML='<tr><th>Werkzeug</th><th>Aufgabe</th><th></th></tr>'+TOOLS.map((t,i)=>'<tr><td>'+t[0]+'</td><td><select id="w'+i+'"><option value="">– wählen –</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select></td><td id="wf'+i+'"></td></tr>').join('');
+function checkTools(){let p=0;TOOLS.forEach((t,i)=>{const ok=document.getElementById('w'+i).value===t[1];if(ok)p++;const c=document.getElementById('wf'+i);c.textContent=ok?'✓':'✗';c.style.color=ok?'#2e7d32':'#b3261e'});document.getElementById('wscore').textContent=p+' / '+TOOLS.length;}
+
+function mirror(){const v=document.getElementById('mtext').value||' ';document.getElementById('mplate').textContent=v;document.getElementById('mprint').textContent=v;}
+
+const N=16;let cut=[];let down=false;
+const plate=document.getElementById('plate'),pr=document.getElementById('print');
+function draw(){[...plate.children].forEach((c,i)=>c.classList.toggle('cut',cut[i]));
+  [...pr.children].forEach((c,i)=>{const r=Math.floor(i/N),col=i%N;c.classList.toggle('ink',!cut[r*N+(N-1-col)])});}
+function resetPlate(){cut=Array(N*N).fill(false);draw();document.getElementById('simfb').textContent='';}
+for(let i=0;i<N*N;i++){const a=document.createElement('div');a.onmousedown=()=>{down=true;cut[i]=!cut[i];draw()};a.onmouseenter=()=>{if(down){cut[i]=true;draw()}};plate.appendChild(a);pr.appendChild(document.createElement('div'));}
+document.addEventListener('mouseup',()=>down=false);
+plate.addEventListener('touchmove',e=>{const t=e.touches[0];const el=document.elementFromPoint(t.clientX,t.clientY);const i=[...plate.children].indexOf(el);if(i>=0){cut[i]=true;draw()}e.preventDefault()},{passive:false});
+resetPlate();
+function taskL(){resetPlate();document.getElementById('simfb').className='fb';
+ document.getElementById('simfb').innerHTML='Aufgabe: Schneide alles weg <b>außer</b> einem „L“, sodass es auf dem Druck <b>richtig herum</b> (schwarz auf weiß) erscheint. Denk daran: Auf der Platte muss das L gespiegelt sein! <button class="sec" onclick="checkL()">Prüfen</button>';}
+function checkL(){const ink=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!cut[r*N+(N-1-c)])ink.push([r,c]);
+ const fb=document.getElementById('simfb');
+ if(ink.length<5||ink.length>120){fb.className='fb no';fb.textContent='Es soll nur ein L stehen bleiben – schneide mehr weg bzw. lass das L stehen.';return}
+ const minC=Math.min(...ink.map(p=>p[1])),maxR=Math.max(...ink.map(p=>p[0]));
+ const left=ink.filter(p=>p[1]===minC).length, bottom=ink.filter(p=>p[0]===maxR).length;
+ const rightCol=Math.max(...ink.map(p=>p[1]));const rightHeight=ink.filter(p=>p[1]===rightCol).length;
+ if(left>=3&&bottom>=3&&left>rightHeight){fb.className='fb ok';fb.textContent='Sehr gut – das L wird richtig herum gedruckt!'}
+ else{fb.className='fb no';fb.textContent='Das sieht auf dem Druck noch nicht wie ein richtiges L aus. Ist es vielleicht seitenverkehrt?'}}
+</script>
+</body>
+</html>
